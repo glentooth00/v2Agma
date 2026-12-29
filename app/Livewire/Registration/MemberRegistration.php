@@ -2,44 +2,61 @@
 
 namespace App\Livewire\Registration;
 
+use App\Models\AgmaRegistration;
 use App\Models\Member;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Devxisas\QrStudio\Facades\QrCode;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
-use App\Models\AgmaRegistration;
 use Livewire\WithFileUploads;
-use Barryvdh\DomPDF\Facade\Pdf;
-use Devxisas\QrStudio\Facades\QrCode;
-
 
 #[Layout('components.layout.registration', ['title' => 'Member Registration'])]
 class MemberRegistration extends Component
 {
-
     use WithFileUploads;
-    
-    public string $classification = '';
-    public $validId;
-    public string $firstname = '';
-    public string $middlename = '';
-    public string $lastname = '';
-    public string $district = '';
-    public string $brgy = '';
-    public string $street = '';
-    public string $municipality = '';
-    public ?string $selectedAccountNumber = null;
-    public ?int $selectedMemberId = null;
-    public ?string $dateOfBirth = null;
-    public bool $consentAccepted = false;
-    public bool $registrationSaved = false;
-    public string $membership_id = '';
-    public $qrCode = '';
-    public $registeredMember = [];
-    public $registeredAccountNumber = null;
-    public bool $searchPerformed = false;
-    public bool $alreadyRegistered = false;
-    public ?array $existingRegistration = null;
 
+    public string $classification = '';
+
+    public $validId;
+
+    public string $firstname = '';
+
+    public string $middlename = '';
+
+    public string $lastname = '';
+
+    public string $district = '';
+
+    public string $brgy = '';
+
+    public string $street = '';
+
+    public string $municipality = '';
+
+    public ?string $selectedAccountNumber = null;
+
+    public ?int $selectedMemberId = null;
+
+    public ?string $dateOfBirth = null;
+
+    public bool $consentAccepted = false;
+
+    public bool $registrationSaved = false;
+
+    public string $membership_id = '';
+
+    public $qrCode = '';
+
+    public $registeredMember = [];
+
+    public $registeredAccountNumber = null;
+
+    public bool $searchPerformed = false;
+
+    public bool $alreadyRegistered = false;
+
+    public ?array $existingRegistration = null;
 
     public function searchMember(): void
     {
@@ -95,20 +112,30 @@ class MemberRegistration extends Component
         ]);
     }
 
-
     public function selectMember($id): void
     {
         $this->resetErrorBag();
 
-        // Find the selected member.
-        $member = Member::where('membership_id', $id)->first();
+        // Find the selected member (only required columns).
+        $member = Member::query()
+            ->select([
+                'id',
+                'membership_id',
+                'district',
+                'brgy',
+                'street',
+                'municipality',
+            ])
+            ->where('membership_id', $id)
+            ->first();
 
-        if (!$member) {
+        if (! $member) {
             logger()->error('AGMA: Selected member not found', [
                 'received_id' => $id,
             ]);
 
             $this->addError('selectedMemberId', 'Member record not found.');
+
             return;
         }
 
@@ -125,10 +152,16 @@ class MemberRegistration extends Component
         $this->existingRegistration = null;
 
         // Check whether this membership ID is already registered.
-        $registration = AgmaRegistration::where(
-            'membership_id',
-            $member->membership_id
-        )->latest('id')->first();
+        $registration = AgmaRegistration::query()
+            ->select([
+                'account_number',
+                'status',
+                'registration_type',
+                'created_at',
+            ])
+            ->where('membership_id', $member->membership_id)
+            ->latest('id')
+            ->first();
 
         if ($registration) {
             $this->alreadyRegistered = true;
@@ -148,72 +181,68 @@ class MemberRegistration extends Component
         $this->dispatch('member-selected');
     }
 
-
     public function render()
     {
         $members = collect();
         $accounts = collect();
+        $accountOptions = [];
+
+        $selectedMember = $this->selectedMemberId
+            ? Member::query()
+                ->select([
+                    'id',
+                    'membership_id',
+                    'firstname',
+                    'middlename',
+                    'lastname',
+                    'member_type',
+                    'complete_address',
+                    'district',
+                    'brgy',
+                    'street',
+                    'municipality',
+                ])
+                ->find($this->selectedMemberId)
+            : null;
+
+        if ($this->registrationSaved) {
+            return view('livewire.registration.member-registration', [
+                'members' => $members,
+                'selectedMember' => $selectedMember,
+                'accounts' => $accounts,
+                'accountOptions' => $accountOptions,
+                'searchPerformed' => $this->searchPerformed,
+            ]);
+        }
 
         $firstname = trim($this->firstname);
         $middlename = trim($this->middlename);
         $lastname = trim($this->lastname);
 
-        if ($this->searchPerformed) {
+        $hasSearchTerm = $firstname !== ''
+            || ($this->classification === 'residential'
+                && ($middlename !== '' || $lastname !== ''));
 
-            $query = Member::query();
+        if ($this->searchPerformed && $hasSearchTerm) {
+            $members = $this->searchMembersQuery($firstname, $middlename, $lastname, true)->get();
 
-            // Account classification
-            if ($this->classification === 'residential') {
-                $query->whereIn('member_type', ['SINGLE', 'JOINT']);
-            } elseif ($this->classification === 'juridical_public_building') {
-                $query->where('member_type', 'JURIDICAL');
-            } else {
-                $query->whereRaw('1 = 0');
-            }
-
-            // Name search
-            if ($firstname !== '') {
-                $query->where('firstname', 'LIKE', "%{$firstname}%");
-            }
-
-            if ($this->classification === 'residential') {
-                if ($middlename !== '') {
-                    $query->where('middlename', 'LIKE', "%{$middlename}%");
-                }
-
-                if ($lastname !== '') {
-                    $query->where('lastname', 'LIKE', "%{$lastname}%");
-                }
-            }
-
-            // Do not return records if no name was entered
-            if (
-                $firstname !== ''
-                || ($this->classification === 'residential'
-                    && ($middlename !== '' || $lastname !== ''))
-            ) {
-                $members = $query
-                    ->orderBy('firstname')
-                    ->limit(10)
-                    ->get();
+            if ($members->isEmpty()) {
+                $members = $this->searchMembersQuery($firstname, $middlename, $lastname, false)->get();
             }
         }
-
-        $selectedMember = $this->selectedMemberId
-            ? Member::find($this->selectedMemberId)
-            : null;
 
         if ($selectedMember) {
             $accounts = DB::table('customer_details')
+                ->select('c_id')
                 ->where('tracking_number', $selectedMember->membership_id)
                 ->orderBy('c_id')
                 ->get();
-        }
 
-        $accountOptions = $accounts
-            ->pluck('c_id', 'c_id')
-            ->map(fn ($id) => (string) $id)
-            ->toArray();
+            $accountOptions = $accounts
+                ->pluck('c_id', 'c_id')
+                ->map(fn ($id): string => (string) $id)
+                ->toArray();
+        }
 
         return view('livewire.registration.member-registration', [
             'members' => $members,
@@ -222,6 +251,52 @@ class MemberRegistration extends Component
             'accountOptions' => $accountOptions,
             'searchPerformed' => $this->searchPerformed,
         ]);
+    }
+
+    /**
+     * Build the member search query, preferring prefix matches so MySQL B-tree indexes are used.
+     */
+    private function searchMembersQuery(
+        string $firstname,
+        string $middlename,
+        string $lastname,
+        bool $prefixOnly
+    ) {
+        $query = Member::query()
+            ->select([
+                'id',
+                'membership_id',
+                'firstname',
+                'middlename',
+                'lastname',
+                'member_type',
+            ]);
+
+        if ($this->classification === 'residential') {
+            $query->whereIn('member_type', ['SINGLE', 'JOINT']);
+        } elseif ($this->classification === 'juridical_public_building') {
+            $query->where('member_type', 'JURIDICAL');
+        } else {
+            return $query->whereRaw('1 = 0');
+        }
+
+        if ($firstname !== '') {
+            $query->where('firstname', 'LIKE', $prefixOnly ? $firstname.'%' : '%'.$firstname.'%');
+        }
+
+        if ($this->classification === 'residential') {
+            if ($middlename !== '') {
+                $query->where('middlename', 'LIKE', $prefixOnly ? $middlename.'%' : '%'.$middlename.'%');
+            }
+
+            if ($lastname !== '') {
+                $query->where('lastname', 'LIKE', $prefixOnly ? $lastname.'%' : '%'.$lastname.'%');
+            }
+        }
+
+        return $query
+            ->orderBy('firstname')
+            ->limit(10);
     }
 
     public function submitRegistration()
@@ -239,7 +314,9 @@ class MemberRegistration extends Component
             'validId' => 'required|file|mimes:jpg,jpeg,png,pdf|max:5120',
         ]);
 
-        $member = Member::findOrFail($this->selectedMemberId);
+        $member = Member::query()
+            ->select(['id', 'membership_id'])
+            ->findOrFail($this->selectedMemberId);
 
         // Prevent duplicate registration.
         $existingRegistration = AgmaRegistration::where(
@@ -264,7 +341,7 @@ class MemberRegistration extends Component
             ->where('c_id', $this->selectedAccountNumber)
             ->exists();
 
-        if (!$accountExists) {
+        if (! $accountExists) {
             $this->addError(
                 'selectedAccountNumber',
                 'The selected account does not belong to this member.'
@@ -292,8 +369,8 @@ class MemberRegistration extends Component
 
         // Generate QR code using membership ID.
         $qr = QrCode::size(250)
-        ->margin(0)
-        ->generate($member->membership_id);
+            ->margin(0)
+            ->generate($member->membership_id);
 
         $this->qrCode = (string) $qr;
 
@@ -302,8 +379,10 @@ class MemberRegistration extends Component
 
     public function downloadMemberCard()
     {
-        // Retrieve the selected member.
-        $member = Member::findOrFail($this->selectedMemberId);
+        // Retrieve the selected member (only required columns).
+        $member = Member::query()
+            ->select(['id', 'membership_id', 'firstname', 'middlename', 'lastname'])
+            ->findOrFail($this->selectedMemberId);
 
         // Generate the QR code if it is not already available.
         $qrCode = $this->qrCode;
@@ -328,9 +407,9 @@ class MemberRegistration extends Component
 
         $output = $pdf->output();
 
-        return response()->streamDownload(function () use ($output) {
+        return response()->streamDownload(function () use ($output): void {
             echo $output;
-        }, 'AGMA-Member-ID-' . $member->membership_id . '.pdf', [
+        }, 'AGMA-Member-ID-'.$member->membership_id.'.pdf', [
             'Content-Type' => 'application/pdf',
         ]);
     }
@@ -360,6 +439,4 @@ class MemberRegistration extends Component
 
         $this->dispatch('registration-reset');
     }
-
-    
 }

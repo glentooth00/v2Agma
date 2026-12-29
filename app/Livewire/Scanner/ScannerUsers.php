@@ -2,48 +2,69 @@
 
 namespace App\Livewire\Scanner;
 
-use Livewire\Component;
-use Livewire\Attributes\Layout;
 use App\Models\ScannerUser;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Livewire\Attributes\Layout;
+use Livewire\Component;
 
 #[Layout('components.layout.app')]
 class ScannerUsers extends Component
 {
     public bool $showEditScannerUserModal = false;
+
     public bool $showScannerUserModal = false;
 
     public string $firstname = '';
+
     public string $middlename = '';
+
     public string $lastname = '';
+
     public string $status = 'active';
+
     public string $assignedStation = '';
+
     public string $username = '';
+
     public string $password = '';
 
     public ?int $editingScannerUserId = null;
 
     public string $editStatus = 'active';
+
     public string $newPassword = '';
+
     public string $editFirstname = '';
+
     public string $editMiddlename = '';
+
     public string $editLastname = '';
+
     public string $editUsername = '';
+
     public string $editAssignedStation = '';
 
     public function render()
     {
-        $scannerUsers = ScannerUser::latest()->get();
+        $scannerUsers = ScannerUser::query()
+            ->select([
+                'id',
+                'firstname',
+                'middlename',
+                'lastname',
+                'username',
+                'assigned_station',
+                'status',
+                'created_at',
+            ])
+            ->latest()
+            ->get();
 
-        $totalUsers = ScannerUser::count();
-
-        $activeUsers = ScannerUser::where('status', 'active')->count();
-
-        $disabledUsers = ScannerUser::where('status', 'disabled')->count();
-
-        $totalStations = ScannerUser::distinct('assigned_station')
-            ->count('assigned_station');
+        $totalUsers = $scannerUsers->count();
+        $activeUsers = $scannerUsers->where('status', 'active')->count();
+        $disabledUsers = $scannerUsers->where('status', 'disabled')->count();
+        $totalStations = $scannerUsers->pluck('assigned_station')->unique()->count();
 
         return view('livewire.scanner.scanner-users', [
             'scannerUsers' => $scannerUsers,
@@ -124,7 +145,17 @@ class ScannerUsers extends Component
 
     public function editScannerUser(int $id): void
     {
-        $user = ScannerUser::findOrFail($id);
+        $user = ScannerUser::query()
+            ->select([
+                'id',
+                'firstname',
+                'middlename',
+                'lastname',
+                'username',
+                'assigned_station',
+                'status',
+            ])
+            ->findOrFail($id);
 
         $this->editingScannerUserId = $user->id;
         $this->showEditScannerUserModal = true;
@@ -138,6 +169,8 @@ class ScannerUsers extends Component
         $this->newPassword = '';
 
         $this->resetValidation();
+
+        $this->dispatch('open-dialog-edit-scanner-user');
     }
 
     public function updateScannerUser(): void
@@ -168,7 +201,7 @@ class ScannerUsers extends Component
         $user->assigned_station = $validated['editAssignedStation'];
         $user->status = $validated['editStatus'];
 
-        $passwordChanged = !empty($validated['newPassword']);
+        $passwordChanged = ! empty($validated['newPassword']);
 
         if ($passwordChanged) {
             $user->password = Hash::make($validated['newPassword']);

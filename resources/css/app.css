@@ -2,74 +2,107 @@
 @import "./blatui.css";
 
 /* =========================================================
-   AGMA ONE - FORCED LIGHT THEME
+   AGMA ONE - GOOGLE WORKSPACE / MATERIAL 3 LIGHT THEME
    ========================================================= */
 
 :root,
 html.dark {
     color-scheme: light;
 
-    --background: #F7F8F6;
-    --foreground: #172B3A;
+    --background: #F8F9FA;
+    --foreground: #202124;
 
     --card: #FFFFFF;
-    --card-foreground: #172B3A;
+    --card-foreground: #202124;
 
     --popover: #FFFFFF;
-    --popover-foreground: #172B3A;
+    --popover-foreground: #202124;
 
-    --primary: #789A60;
+    --primary: #1A73E8;
     --primary-foreground: #FFFFFF;
 
-    --secondary: #EDF3E9;
-    --secondary-foreground: #587447;
+    --secondary: #E8F0FE;
+    --secondary-foreground: #1967D2;
 
-    --muted: #F1F3EF;
-    --muted-foreground: #64748B;
+    --muted: #F1F3F4;
+    --muted-foreground: #5F6368;
 
-    --accent: #EDF3E9;
-    --accent-foreground: #587447;
+    --accent: #E8F0FE;
+    --accent-foreground: #1967D2;
 
-    --border: #E8ECE7;
-    --input: #E8ECE7;
-    --ring: #789A60;
+    --destructive: #D93025;
+    --destructive-foreground: #FFFFFF;
+
+    --border: #DADCE0;
+    --input: #DADCE0;
+    --ring: #1A73E8;
+
+    --radius: 0.75rem;
 
     --sidebar: #FFFFFF;
-    --sidebar-foreground: #172B3A;
+    --sidebar-foreground: #3C4043;
 
-    --sidebar-primary: #789A60;
+    --sidebar-primary: #1A73E8;
     --sidebar-primary-foreground: #FFFFFF;
 
-    --sidebar-accent: #F1F6ED;
-    --sidebar-accent-foreground: #587447;
+    --sidebar-accent: #E8F0FE;
+    --sidebar-accent-foreground: #1967D2;
 
-    --sidebar-border: #E8ECE7;
-    --sidebar-ring: #789A60;
+    --sidebar-border: #E0E2E7;
+    --sidebar-ring: #1A73E8;
 }
 
 /* Keep dark-mode elements visually light */
 html.dark body {
-    background-color: #F7F8F6 !important;
-    color: #172B3A !important;
+    background-color: #F8F9FA !important;
+    color: #202124 !important;
 }
 
 html.dark [data-slot="sidebar"],
 html.dark [data-slot="sidebar-container"] {
     background-color: #FFFFFF !important;
-    color: #172B3A !important;
-    border-color: #E8ECE7 !important;
+    color: #3C4043 !important;
+    border-color: #E0E2E7 !important;
 }
 
-/* Consistent application background */
+/* Consistent application background & typography */
 body {
-    background-color: #F7F8F6;
-    color: #172B3A;
+    background-color: #F8F9FA;
+    color: #202124;
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Consistent sidebar appearance */
+h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Google Workspace pill-style sidebar navigation */
 [data-slot="sidebar"] {
     background-color: #FFFFFF;
-    color: #172B3A;
+    color: #3C4043;
+}
+
+[data-slot="sidebar-menu-button"] {
+    border-radius: 9999px;
+    font-weight: 500;
+    color: #3C4043;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+[data-slot="sidebar-menu-button"]:hover {
+    background-color: #F1F3F4;
+    color: #202124;
+}
+
+[data-slot="sidebar-menu-button"][data-active="true"] {
+    background-color: #E8F0FE;
+    color: #1967D2;
+    font-weight: 600;
+}
+
+[data-slot="sidebar-menu-button"][data-active="true"] svg {
+    color: #1A73E8;
 }
 
 /* Smooth theme appearance */
@@ -78,33 +111,34 @@ body,
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* AGMA ONE - Light Pagination */
+/* AGMA ONE - Google Style Pagination */
 .pagination-light nav a,
 .pagination-light nav span {
-    background-color: #ffffff !important;
-    color: #64748b !important;
-    border-color: #e2e8e0 !important;
+    background-color: #FFFFFF !important;
+    color: #5F6368 !important;
+    border-color: #DADCE0 !important;
     box-shadow: none !important;
 }
 
 .pagination-light nav a:hover {
-    background-color: #f1f5ef !important;
-    color: #587447 !important;
+    background-color: #F1F3F4 !important;
+    color: #1967D2 !important;
 }
 
 .pagination-light nav span[aria-current="page"] {
-    background-color: #789A60 !important;
-    color: #ffffff !important;
-    border-color: #789A60 !important;
+    background-color: #E8F0FE !important;
+    color: #1967D2 !important;
+    border-color: #D2E3FC !important;
+    font-weight: 600 !important;
 }
 
 /* Disabled Previous / Next */
 .pagination-light nav span[aria-disabled="true"] {
-    background-color: #f8faf7 !important;
-    color: #cbd5e1 !important;
+    background-color: #F8F9FA !important;
+    color: #BDC1C6 !important;
 }
 
 /* Pagination arrows */
 .pagination-light nav svg {
-    color: #64748b !important;
+    color: #5F6368 !important;
 }

@@ -3,9 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class AdminSeeder extends Seeder
 {
@@ -21,6 +20,7 @@ class AdminSeeder extends Seeder
                 'password' => Hash::make(
                     env('AGMA_ADMIN_PASSWORD', 'ChangeMe123!')
                 ),
+                'status' => 'active',
             ]
         );
     }

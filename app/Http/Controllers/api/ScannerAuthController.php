@@ -19,12 +19,21 @@ class ScannerAuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        $scanner = ScannerUser::where(
-            'username',
-            $validated['username']
-        )->first();
+        $scanner = ScannerUser::query()
+            ->select([
+                'id',
+                'firstname',
+                'middlename',
+                'lastname',
+                'username',
+                'password',
+                'assigned_station',
+                'status',
+            ])
+            ->where('username', $validated['username'])
+            ->first();
 
-        if (!$scanner) {
+        if (! $scanner) {
             return response()->json([
                 'success' => false,
                 'message' => 'Invalid username or password.',
@@ -38,7 +47,7 @@ class ScannerAuthController extends Controller
             ], 403);
         }
 
-        if (!Hash::check(
+        if (! Hash::check(
             $validated['password'],
             $scanner->password
         )) {
@@ -102,8 +111,8 @@ class ScannerAuthController extends Controller
             'middlename' => $scanner->middlename,
             'lastname' => $scanner->lastname,
             'full_name' => trim(
-                $scanner->firstname . ' ' .
-                ($scanner->middlename ? $scanner->middlename . ' ' : '') .
+                $scanner->firstname.' '.
+                ($scanner->middlename ? $scanner->middlename.' ' : '').
                 $scanner->lastname
             ),
             'username' => $scanner->username,

@@ -8,13 +8,13 @@
     }"
     x-on:member-selected.window="step = 3"
     x-on:registration-reset.window="step = 1"
-    class="min-h-screen bg-[#F7F8F6]"
+    class="min-h-screen bg-[#F0F4F9]"
 >
     {{-- HEADER --}}
-    <header class="border-b border-[#E5EAE5] bg-white">
+    <header class="border-b border-[#E0E2E7] bg-white">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
             <div class="flex items-center gap-3">
-                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#172B3A] text-[#A9C98E]">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F0FE] text-[#1A73E8]">
                     <svg viewBox="0 0 40 40" fill="none" class="h-7 w-7">
                         <path d="M20 4L35 12.5V27.5L20 36L5 27.5V12.5L20 4Z"
                               stroke="currentColor" stroke-width="2.5"/>
@@ -25,17 +25,17 @@
                 </div>
 
                 <div>
-                    <h1 class="text-lg font-extrabold tracking-widest text-[#172B3A]">
-                        AGMA <span class="text-[#789A60]">ONE</span>
+                    <h1 class="text-lg font-extrabold tracking-widest text-[#202124]">
+                        AGMA <span class="text-[#1A73E8]">ONE</span>
                     </h1>
-                    <p class="text-[10px] tracking-[0.16em] text-slate-500">
+                    <p class="text-[10px] tracking-[0.16em] text-[#5F6368]">
                         MEMBER REGISTRATION PORTAL
                     </p>
                 </div>
             </div>
 
-            <div class="hidden items-center gap-2 text-xs font-medium text-slate-500 sm:flex">
-                <span class="h-2 w-2 rounded-full bg-[#8BAF72]"></span>
+            <div class="hidden items-center gap-2 text-xs font-medium text-[#5F6368] sm:flex">
+                <span class="h-2 w-2 rounded-full bg-[#1E8E3E]"></span>
                 Official AGMA Registration
             </div>
         </div>
@@ -51,23 +51,23 @@
 
                 <div
                         id="agma-member-card"
-                        class="mx-auto w-full max-w-sm rounded-2xl bg-[#172B3A] p-6 text-white shadow-xl"
+                        class="mx-auto w-full max-w-sm rounded-2xl bg-[#1A73E8] p-6 text-white shadow-xl"
                     >
 
                     {{-- CARD HEADER --}}
-                    <div class="border-b border-[#526675] pb-4 text-center">
+                    <div class="border-b border-white/25 pb-4 text-center">
                         <h2 class="text-xl font-extrabold tracking-widest">
-                            AGMA <span class="text-[#A8C58D]">ONE</span>
+                            AGMA <span class="text-[#E8F0FE]">ONE</span>
                         </h2>
 
-                        <p class="mt-1 text-[9px] tracking-[0.16em] text-[#A8C58D]">
+                        <p class="mt-1 text-[9px] tracking-[0.16em] text-[#E8F0FE]">
                             OFFICIAL ASSEMBLY ACCESS · MEMBER PASS
                         </p>
                     </div>
 
                     {{-- QR CODE --}}
                     <div class="my-5 flex justify-center">
-                        <div class="flex h-44 w-44 items-center justify-center rounded-xl border border-[#E5EAE5] bg-white p-3 shadow-sm">
+                        <div class="flex h-44 w-44 items-center justify-center rounded-xl border border-[#E0E2E7] bg-white p-3 shadow-sm">
                             <div class="[&_svg]:block [&_svg]:h-full [&_svg]:w-full">
                                 {!! $qrCode !!}
                             </div>
@@ -82,7 +82,7 @@
                             {{ $selectedMember->lastname ?? '' }}
                         </p>
 
-                        {{-- <p class="mt-1 text-sm font-semibold text-[#A8C58D]">
+                        {{-- <p class="mt-1 text-sm font-semibold text-[#E8F0FE]">
                             {{ $selectedMember->membership_id ?? $selectedMemberId }}
                         </p> --}}
 
@@ -96,8 +96,8 @@
                     </div>
 
                     {{-- CARD FOOTER --}}
-                    <div class="mt-6 border-t border-[#526675] pt-4 text-center">
-                        <p class="text-[9px] font-semibold tracking-widest text-[#A8C58D]">
+                    <div class="mt-6 border-t border-white/25 pt-4 text-center">
+                        <p class="text-[9px] font-semibold tracking-widest text-[#E8F0FE]">
                             PRESENT THIS PASS AT THE ASSEMBLY
                         </p>
 
@@ -112,7 +112,7 @@
                 <button
                     type="button"
                     onclick="downloadAgmaCard()"
-                    class="inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-xl border border-[#789A60] bg-[#F3F7F0] px-5 py-3 text-sm font-semibold text-[#587447] transition hover:bg-[#EAF1E5]"
+                    class="inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-xl border border-[#1A73E8] bg-[#E8F0FE] px-5 py-3 text-sm font-medium text-[#1967D2] transition hover:bg-[#D2E3FC]"
                 >
                     <x-lucide-download class="size-4" />
                     Download Member ID
@@ -122,7 +122,7 @@
                 <button
                     type="button"
                     wire:click="registerAnotherAccount"
-                    class="text-sm font-semibold text-[#789A60] hover:underline"
+                    class="text-sm font-semibold text-[#1A73E8] hover:underline"
                 >
                     Register Another Account
                 </button>
@@ -133,7 +133,7 @@
 
         {{-- INTRO --}}
         <div class="mb-10 text-center">
-            <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF0E6] text-[#789A60]">
+            <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E8F0FE] text-[#1A73E8]">
                 <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" stroke-width="1.6">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
@@ -142,15 +142,15 @@
                 </svg>
             </div>
 
-            <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#789A60]">
+            <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#1A73E8]">
                 Annual General Meeting
             </p>
 
-            <h2 class="text-3xl font-bold tracking-tight text-[#172B3A] sm:text-4xl">
+            <h2 class="text-3xl font-bold tracking-tight text-[#202124] sm:text-4xl">
                 Member Registration
             </h2>
 
-            <p class="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-500">
+            <p class="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#5F6368]">
                 Welcome, member-consumer! Register your participation
                 in the Annual General Meeting Assembly.
             </p>
@@ -165,8 +165,8 @@
                 <span
                     class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold sm:h-8 sm:w-8 sm:text-xs"
                     :class="step === 1
-                        ? 'bg-[#172B3A] text-white'
-                        : 'bg-[#789A60] text-white'"
+                        ? 'bg-[#1A73E8] text-white'
+                        : 'bg-[#1A73E8] text-white'"
                 >
                     <span x-show="step === 1">1</span>
                     <svg x-show="step > 1" x-cloak class="h-4 w-4"
@@ -177,7 +177,7 @@
                     </svg>
                 </span>
 
-                <span class="text-[10px] font-semibold text-[#172B3A] sm:text-xs whitespace-nowrap">
+                <span class="text-[10px] font-semibold text-[#202124] sm:text-xs whitespace-nowrap">
                     Account Type
                 </span>
             </div>
@@ -190,10 +190,10 @@
                 <span
                     class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold sm:h-8 sm:w-8 sm:text-xs"
                     :class="step === 2
-                        ? 'bg-[#172B3A] text-white'
+                        ? 'bg-[#1A73E8] text-white'
                         : step > 2
-                            ? 'bg-[#789A60] text-white'
-                            : 'bg-slate-200 text-slate-500'"
+                            ? 'bg-[#1A73E8] text-white'
+                            : 'bg-slate-200 text-[#5F6368]'"
                 >
                     <span x-show="step <= 2">2</span>
                     <svg x-show="step > 2" x-cloak class="h-4 w-4"
@@ -206,7 +206,7 @@
 
                 <span
                     class="text-[10px] font-semibold whitespace-nowrap sm:text-xs"
-                    :class="step >= 2 ? 'text-[#172B3A]' : 'text-slate-500'"
+                    :class="step >= 2 ? 'text-[#202124]' : 'text-[#5F6368]'"
                 >
                     Find Account
                 </span>
@@ -220,15 +220,15 @@
                 <span
                     class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold sm:h-8 sm:w-8 sm:text-xs"
                     :class="step === 3
-                        ? 'bg-[#172B3A] text-white'
-                        : 'bg-slate-200 text-slate-500'"
+                        ? 'bg-[#1A73E8] text-white'
+                        : 'bg-slate-200 text-[#5F6368]'"
                 >
                     3
                 </span>
 
                 <span
                     class="text-[10px] font-semibold whitespace-nowrap sm:text-xs"
-                    :class="step === 3 ? 'text-[#172B3A]' : 'text-slate-500'"
+                    :class="step === 3 ? 'text-[#202124]' : 'text-[#5F6368]'"
                 >
                     Registration
                 </span>
@@ -238,11 +238,11 @@
 
 
         {{-- REGISTRATION CARD --}}
-        <div class="overflow-hidden rounded-2xl border border-[#E3E9E4] bg-white shadow-sm">
+        <div class="overflow-hidden rounded-2xl border border-[#DADCE0] bg-white shadow-sm">
 
             {{-- CARD HEADER --}}
-            <div class="border-b border-[#E9EDE9] px-6 py-5 sm:px-8">
-                <h3 class="font-semibold text-[#172B3A]"
+            <div class="border-b border-[#E8EAED] px-6 py-5 sm:px-8">
+                <h3 class="font-semibold text-[#202124]"
                     x-text="
                         step === 1
                             ? 'Select Account Classification'
@@ -252,7 +252,7 @@
                     ">
                 </h3>
 
-                <p class="mt-1 text-xs text-slate-500"
+                <p class="mt-1 text-xs text-[#5F6368]"
                    x-text="
                         step === 1
                             ? 'Choose the classification that matches your electric service account.'
@@ -270,10 +270,10 @@
                  class="space-y-6 px-6 py-8 sm:px-8">
 
                 <div class="text-center">
-                    <h4 class="text-lg font-bold text-[#172B3A]">
+                    <h4 class="text-lg font-bold text-[#202124]">
                         What type of account do you have?
                     </h4>
-                    <p class="mt-2 text-sm text-slate-500">
+                    <p class="mt-2 text-sm text-[#5F6368]">
                         Please select one option to continue.
                     </p>
                 </div>
@@ -290,12 +290,12 @@
                             class="peer sr-only"
                         >
 
-                        <div class="h-full rounded-2xl border-2 border-[#E3E9E4] p-6 transition
-                            peer-checked:border-[#789A60]
-                            peer-checked:bg-[#F5F8F2]
+                        <div class="h-full rounded-2xl border-2 border-[#DADCE0] p-6 transition
+                            peer-checked:border-[#1A73E8]
+                            peer-checked:bg-[#E8F0FE]
                             hover:border-[#AABBA2]">
 
-                            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-[#EAF0E6] text-[#789A60]">
+                            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-[#E8F0FE] text-[#1A73E8]">
                                 <svg class="h-7 w-7" viewBox="0 0 24 24"
                                      fill="none" stroke="currentColor"
                                      stroke-width="1.7">
@@ -304,16 +304,16 @@
                                 </svg>
                             </div>
 
-                            <h5 class="text-lg font-bold text-[#172B3A]">
+                            <h5 class="text-lg font-bold text-[#202124]">
                                 Residential
                             </h5>
 
-                            <p class="mt-2 text-sm leading-6 text-slate-500">
+                            <p class="mt-2 text-sm leading-6 text-[#5F6368]">
                                 For individual household member-consumers
                                 with residential electric service accounts.
                             </p>
 
-                            <p class="mt-4 text-xs font-semibold text-[#789A60]">
+                            <p class="mt-4 text-xs font-semibold text-[#1A73E8]">
                                 Individual / Household Account
                             </p>
                         </div>
@@ -329,7 +329,7 @@
                             class="peer sr-only"
                         >
 
-                        <div class="h-full rounded-2xl border-2 border-[#E3E9E4] p-6 transition
+                        <div class="h-full rounded-2xl border-2 border-[#DADCE0] p-6 transition
                             peer-checked:border-[#365D7A]
                             peer-checked:bg-[#F3F7FA]
                             hover:border-[#AABBA2]">
@@ -343,11 +343,11 @@
                                 </svg>
                             </div>
 
-                            <h5 class="text-lg font-bold text-[#172B3A]">
+                            <h5 class="text-lg font-bold text-[#202124]">
                                 Juridical / Public Building
                             </h5>
 
-                            <p class="mt-2 text-sm leading-6 text-slate-500">
+                            <p class="mt-2 text-sm leading-6 text-[#5F6368]">
                                 For organizations, companies, institutions,
                                 government offices, and public buildings.
                             </p>
@@ -368,7 +368,7 @@
                     type="button"
                     @click="if (classification) step = 2"
                     :disabled="!classification"
-                    class="flex h-12 w-full items-center justify-center gap-3 rounded-xl bg-[#172B3A] px-6 text-sm font-semibold text-white transition hover:bg-[#243E50] disabled:cursor-not-allowed disabled:opacity-40"
+                    class="flex h-12 w-full items-center justify-center gap-3 rounded-xl bg-[#1A73E8] px-6 text-sm font-semibold text-white transition hover:bg-[#1557B0] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                     Continue
                     <svg class="h-4 w-4" viewBox="0 0 24 24"
@@ -385,12 +385,12 @@
                  class="space-y-6 px-6 py-8 sm:px-8">
 
                 {{-- SELECTED ACCOUNT TYPE --}}
-                <div class="flex items-center justify-between rounded-xl border border-[#E3E9E4] bg-[#F8FAF8] p-4">
+                <div class="flex items-center justify-between rounded-xl border border-[#DADCE0] bg-[#F8F9FA] p-4">
                     <div>
                         <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                             Selected Account Type
                         </p>
-                        <p class="mt-1 text-sm font-bold text-[#172B3A]"
+                        <p class="mt-1 text-sm font-bold text-[#202124]"
                            x-text="classification === 'residential'
                                 ? 'Residential'
                                 : 'Juridical / Public Building'">
@@ -399,17 +399,17 @@
 
                     <button type="button"
                             @click="step = 1"
-                            class="text-xs font-semibold text-[#789A60] hover:underline">
+                            class="text-xs font-semibold text-[#1A73E8] hover:underline">
                         Change
                     </button>
                 </div>
 
                 {{-- SEARCH INSTRUCTIONS --}}
                 <div>
-                    <h4 class="text-base font-bold text-[#172B3A]">
+                    <h4 class="text-base font-bold text-[#202124]">
                         Search for your member record
                     </h4>
-                    <p class="mt-1 text-sm leading-6 text-slate-500">
+                    <p class="mt-1 text-sm leading-6 text-[#5F6368]">
                         Enter your name as registered with the cooperative.
                         Select your record from the search results.
                     </p>
@@ -429,7 +429,7 @@
                             type="text"
                             wire:model="firstname"
                             placeholder="Enter first name"
-                            class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#789A60] focus:ring-[#789A60]"
+                            class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#1A73E8] focus:ring-[#1A73E8]"
                         >
                     </div>
 
@@ -442,7 +442,7 @@
                             type="text"
                             wire:model="middlename"
                             placeholder="Enter middle name"
-                            class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#789A60] focus:ring-[#789A60]"
+                            class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#1A73E8] focus:ring-[#1A73E8]"
                         >
                     </div>
 
@@ -455,7 +455,7 @@
                             type="text"
                             wire:model="lastname"
                             placeholder="Enter last name"
-                            class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#789A60] focus:ring-[#789A60]"
+                            class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#1A73E8] focus:ring-[#1A73E8]"
                         >
                     </div>
                 </div>
@@ -467,7 +467,7 @@
                         wire:click="searchMember"
                         wire:loading.attr="disabled"
                         wire:target="searchMember"
-                        class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#789A60] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#66864F] disabled:opacity-60 sm:w-auto"
+                        class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1A73E8] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#1557B0] disabled:opacity-60 sm:w-auto"
                     >
                         <span wire:loading.remove wire:target="searchMember">
                             <x-lucide-search class="h-4 w-4" />
@@ -487,15 +487,15 @@
                     <div class="flex justify-end">
                         <button
                             type="button"
-                            wire:click="$set('firstname', '')"
-                            class="text-xs font-semibold text-slate-500 hover:text-[#789A60]"
+                            x-on:click="$wire.set('firstname', '', false)"
+                            class="text-xs font-semibold text-[#5F6368] hover:text-[#1A73E8]"
                         >
                             Clear first name
                         </button>
                         <button
                             type="button"
                             wire:click="clearSearch"
-                            class="ml-4 text-xs font-semibold text-[#789A60] hover:underline"
+                            class="ml-4 text-xs font-semibold text-[#1A73E8] hover:underline"
                         >
                             Clear all fields
                         </button>
@@ -529,7 +529,7 @@
                             wire:model="firstname"
                             placeholder="Enter organization name"
                             autocomplete="off"
-                            class="h-12 w-full rounded-xl border border-[#DCE2DF] bg-white pl-10 pr-4 text-sm outline-none transition focus:border-[#789A60] focus:ring-4 focus:ring-[#789A60]/10"
+                            class="h-12 w-full rounded-xl border border-[#DADCE0] bg-white pl-10 pr-4 text-sm outline-none transition focus:border-[#1A73E8] focus:ring-4 focus:ring-[#1A73E8]/10"
                             wire:keydown.enter="searchMember"
                         >
                     </div>
@@ -539,7 +539,7 @@
                         wire:click="searchMember"
                         wire:loading.attr="disabled"
                         wire:target="searchMember"
-                        class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#789A60] px-6 text-sm font-semibold text-white transition hover:bg-[#66864F] disabled:cursor-not-allowed disabled:opacity-60"
+                        class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#1A73E8] px-6 text-sm font-medium text-white transition hover:bg-[#1557B0] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         <span wire:loading.remove wire:target="searchMember">
                             <x-lucide-search class="size-4"/>
@@ -574,10 +574,10 @@
 
             @if($searchPerformed)
             <div wire:loading.remove wire:target="searchMember"
-                class="overflow-hidden rounded-xl border border-[#E3E9E4]">
+                class="overflow-hidden rounded-xl border border-[#DADCE0]">
 
-                <div class="border-b border-[#E9EDE9] bg-[#F8FAF8] px-4 py-3">
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <div class="border-b border-[#E8EAED] bg-[#F8F9FA] px-4 py-3">
+                    <p class="text-xs font-bold uppercase tracking-wider text-[#5F6368]">
                         Matching Member Records
                     </p>
                 </div>
@@ -589,11 +589,11 @@
                         wire:click="selectMember('{{ $member->membership_id }}')"
                         wire:loading.attr="disabled"
                         wire:target="selectMember"
-                        class="flex w-full items-center justify-between gap-4 border-b border-[#EEF1EE] px-4 py-4 text-left transition last:border-b-0 hover:bg-[#F5F8F2] disabled:cursor-wait disabled:opacity-60"
+                        class="flex w-full items-center justify-between gap-4 border-b border-[#EEF1EE] px-4 py-4 text-left transition last:border-b-0 hover:bg-[#F8F9FA] disabled:cursor-wait disabled:opacity-60"
                     >
 
                         <div class="flex min-w-0 items-center gap-3">
-                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EAF0E6] text-[#789A60]">
+                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8F0FE] text-[#1A73E8]">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor"
                                     stroke-width="1.7">
@@ -603,7 +603,7 @@
                             </div>
 
                             <div class="min-w-0">
-                                <p class="truncate text-sm font-bold text-[#172B3A]">
+                                <p class="truncate text-sm font-bold text-[#202124]">
                                     {{ $member->firstname }}
                                     @if($member->middlename)
                                         {{ $member->middlename }}
@@ -611,13 +611,13 @@
                                     {{ $member->lastname }}
                                 </p>
 
-                                <p class="mt-1 text-xs text-slate-500">
+                                <p class="mt-1 text-xs text-[#5F6368]">
                                     {{ $member->member_type ?? 'Member' }}
                                 </p>
                             </div>
                         </div>
 
-                        <span class="flex shrink-0 items-center gap-2 text-xs font-semibold text-[#789A60]">
+                        <span class="flex shrink-0 items-center gap-2 text-xs font-semibold text-[#1A73E8]">
                             <span wire:loading.remove wire:target="selectMember">
                                 Select
                             </span>
@@ -645,19 +645,19 @@
                             </svg>
                         </div>
 
-                        <p class="text-sm font-semibold text-[#172B3A]">
+                        <p class="text-sm font-semibold text-[#202124]">
                             No matching member found
                         </p>
 
-                        <p class="mt-1 text-xs text-slate-500">
+                        <p class="mt-1 text-xs text-[#5F6368]">
                             Check the spelling or try another name.
                         </p>
                     </div>
                 @endforelse
             </div>
             @else
-                <div class="rounded-xl border border-dashed border-[#DCE2DF] bg-[#FAFBFA] px-5 py-10 text-center">
-                    <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#EAF0E6] text-[#789A60]">
+                <div class="rounded-xl border border-dashed border-[#DADCE0] bg-[#FAFBFA] px-5 py-10 text-center">
+                    <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#E8F0FE] text-[#1A73E8]">
                         <svg class="h-6 w-6" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor"
                             stroke-width="1.7">
@@ -666,75 +666,75 @@
                         </svg>
                     </div>
 
-                        <p class="text-sm font-semibold text-[#172B3A]">
+                        <p class="text-sm font-semibold text-[#202124]">
                             Search for your account
                         </p>
 
-                        <p class="mt-1 text-xs text-slate-500">
+                        <p class="mt-1 text-xs text-[#5F6368]">
                             Enter your name and click Search Member to find your record.
                         </p>
                     </div>
                 @endif
 
                 {{-- ALREADY REGISTERED WARNING DIALOG --}}
-                @if($alreadyRegistered)
+                <div
+                    x-show="$wire.alreadyRegistered"
+                    x-cloak
+                    class="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/50 px-4 py-6 backdrop-blur-sm"
+                    wire:key="already-registered-dialog"
+                >
                     <div
-                        class="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/50 px-4 py-6 backdrop-blur-sm"
-                        wire:key="already-registered-dialog"
+                        class="w-full max-w-md overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-2xl"
+                        role="alertdialog"
+                        aria-modal="true"
+                        aria-labelledby="already-registered-title"
                     >
-                        <div
-                            class="w-full max-w-md overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-2xl"
-                            role="alertdialog"
-                            aria-modal="true"
-                            aria-labelledby="already-registered-title"
-                        >
-                            {{-- Warning Header --}}
-                            <div class="flex flex-col items-center px-6 pt-8 text-center">
-                                <div class="flex h-16 w-16 items-center justify-center rounded-full bg-amber-100 text-amber-600">
-                                    <svg
-                                        class="h-8 w-8"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.8"
-                                    >
-                                        <path d="M12 9v4m0 4h.01M10.3 3.9 2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
-                                    </svg>
-                                </div>
-
-                                <h3
-                                    id="already-registered-title"
-                                    class="mt-5 text-xl font-bold text-slate-800"
+                        {{-- Warning Header --}}
+                        <div class="flex flex-col items-center px-6 pt-8 text-center">
+                            <div class="flex h-16 w-16 items-center justify-center rounded-full bg-amber-100 text-amber-600">
+                                <svg
+                                    class="h-8 w-8"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
                                 >
-                                    Already Registered
-                                </h3>
-
-                                <p class="mt-2 max-w-sm text-sm leading-6 text-slate-500">
-                                    This member already has an existing AGMA ONE registration.
-                                    Duplicate registration is not allowed.
-                                </p>
+                                    <path d="M12 9v4m0 4h.01M10.3 3.9 2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+                                </svg>
                             </div>
 
-                            {{-- Dialog Footer --}}
-                            <div class="mt-7 border-t border-amber-100 bg-amber-50/50 px-6 py-4">
-                                <button
-                                    type="button"
-                                    wire:click="$set('alreadyRegistered', false)"
-                                    class="w-full rounded-xl bg-amber-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-amber-700 focus:outline-none focus:ring-4 focus:ring-amber-200"
-                                >
-                                    Okay, I Understand
-                                </button>
-                            </div>
+                            <h3
+                                id="already-registered-title"
+                                class="mt-5 text-xl font-bold text-slate-800"
+                            >
+                                Already Registered
+                            </h3>
+
+                            <p class="mt-2 max-w-sm text-sm leading-6 text-[#5F6368]">
+                                This member already has an existing AGMA ONE registration.
+                                Duplicate registration is not allowed.
+                            </p>
+                        </div>
+
+                        {{-- Dialog Footer --}}
+                        <div class="mt-7 border-t border-amber-100 bg-amber-50/50 px-6 py-4">
+                            <button
+                                type="button"
+                                x-on:click="$wire.set('alreadyRegistered', false, false)"
+                                class="w-full rounded-xl bg-amber-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-amber-700 focus:outline-none focus:ring-4 focus:ring-amber-200"
+                            >
+                                Okay, I Understand
+                            </button>
                         </div>
                     </div>
-                @endif
+                </div>
 
 
-                <div class="flex items-center justify-between border-t border-[#E9EDE9] pt-5">
+                <div class="flex items-center justify-between border-t border-[#E8EAED] pt-5">
                     <button
                         type="button"
                         @click="step = 1"
-                        class="flex h-11 items-center justify-center rounded-xl border border-[#DCE2DF] px-5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+                        class="flex h-11 items-center justify-center rounded-xl border border-[#DADCE0] px-5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
                     >
                         Back
                     </button>
@@ -752,23 +752,23 @@
                  class="space-y-8 px-6 py-8 sm:px-8">
 
                 {{-- SELECTED MEMBER --}}
-                <div class="rounded-xl border border-[#DCE8D5] bg-[#F5F8F2] p-5">
+                <div class="rounded-xl border border-[#D2E3FC] bg-[#F8F9FA] p-5">
                     <div class="mb-3 flex items-center justify-between">
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-[#789A60]">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-[#1A73E8]">
                             Selected Member Account
                         </p>
-                        <span class="rounded-full bg-[#E3EEDB] px-3 py-1 text-[10px] font-bold text-[#587447]">
+                        <span class="rounded-full bg-[#E8F0FE] px-3 py-1 text-[10px] font-bold text-[#1967D2]">
                             Selected
                         </span>
                     </div>
 
                     @if($selectedMember)
-                        <p class="text-lg font-bold text-[#172B3A]">
+                        <p class="text-lg font-bold text-[#202124]">
                             {{ $selectedMember->firstname }}
                             {{ $selectedMember->middlename }}
                             {{ $selectedMember->lastname }}
                         </p>
-                        <p class="mt-1 text-xs text-slate-500">
+                        <p class="mt-1 text-xs text-[#5F6368]">
                             {{ $selectedMember->member_type ?? 'Member' }} Account
                         </p>
                     @else
@@ -780,19 +780,19 @@
                     <button
                         type="button"
                         @click="step = 2"
-                        class="mt-3 text-xs font-semibold text-[#789A60] hover:underline"
+                        class="mt-3 text-xs font-semibold text-[#1A73E8] hover:underline"
                     >
                         Change selected member
                     </button>
                 </div>
 
                 {{-- SELECTED ACCOUNT TYPE --}}
-                <div class="flex items-center justify-between rounded-xl border border-[#E3E9E4] bg-[#F8FAF8] p-4">
+                <div class="flex items-center justify-between rounded-xl border border-[#DADCE0] bg-[#F8F9FA] p-4">
                     <div>
                         <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                             Account Classification
                         </p>
-                        <p class="mt-1 text-sm font-bold text-[#172B3A]"
+                        <p class="mt-1 text-sm font-bold text-[#202124]"
                            x-text="classification === 'residential'
                                 ? 'Residential'
                                 : 'Juridical / Public Building'">
@@ -800,7 +800,7 @@
                     </div>
                     <button type="button"
                             @click="step = 1"
-                            class="text-xs font-semibold text-[#789A60] hover:underline">
+                            class="text-xs font-semibold text-[#1A73E8] hover:underline">
                         Change
                     </button>
                 </div>
@@ -808,14 +808,14 @@
                 {{-- ACCOUNT INFORMATION --}}
                 <section>
                     <div class="mb-5 flex items-center gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF0E6] text-sm font-bold text-[#789A60]">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF0E6] text-sm font-bold text-[#1A73E8]">
                             01
                         </span>
                         <div>
-                            <h4 class="text-sm font-bold text-[#172B3A]">
+                            <h4 class="text-sm font-bold text-[#202124]">
                                 Cooperative Account Information
                             </h4>
-                            <p class="mt-1 text-xs text-slate-500">
+                            <p class="mt-1 text-xs text-[#5F6368]">
                                 Provide your electric service account details.
                             </p>
                         </div>
@@ -828,9 +828,9 @@
                             </label>
 
                             <x-ui.select
-                                wire:model.live="selectedAccountNumber"
+                                wire:model="selectedAccountNumber"
                                 name="account_number"
-                                :options="$accounts->pluck('c_id', 'c_id')->map(fn ($id) => (string) $id)->toArray()"
+                                :options="$accountOptions"
                                 placeholder="Select an account number"
                                 class="w-full"
                             />
@@ -849,14 +849,14 @@
                          x-cloak class="space-y-5">
 
                     <div class="flex items-center gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF0E6] text-sm font-bold text-[#789A60]">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF0E6] text-sm font-bold text-[#1A73E8]">
                             02
                         </span>
                         <div>
-                            <h4 class="text-sm font-bold text-[#172B3A]">
+                            <h4 class="text-sm font-bold text-[#202124]">
                                 Member-Consumer Information
                             </h4>
-                            <p class="mt-1 text-xs text-slate-500">
+                            <p class="mt-1 text-xs text-[#5F6368]">
                                 Your selected member record.
                             </p>
                         </div>
@@ -867,51 +867,51 @@
                     <div class="grid gap-4 sm:grid-cols-2">
 
                         {{-- FIRST NAME --}}
-                        <div class="rounded-xl border border-[#E3E9E4] p-4">
+                        <div class="rounded-xl border border-[#DADCE0] p-4">
                             <p class="text-[10px] font-bold uppercase text-slate-400">
                                 First Name
                             </p>
-                            <p class="mt-1 text-sm font-semibold text-[#172B3A]">
+                            <p class="mt-1 text-sm font-semibold text-[#202124]">
                                 {{ $selectedMember->firstname }}
                             </p>
                         </div>
 
                         {{-- MIDDLE NAME --}}
-                        <div class="rounded-xl border border-[#E3E9E4] p-4">
+                        <div class="rounded-xl border border-[#DADCE0] p-4">
                             <p class="text-[10px] font-bold uppercase text-slate-400">
                                 Middle Name
                             </p>
-                            <p class="mt-1 text-sm font-semibold text-[#172B3A]">
+                            <p class="mt-1 text-sm font-semibold text-[#202124]">
                                 {{ $selectedMember->middlename ?: '—' }}
                             </p>
                         </div>
 
                         {{-- LAST NAME --}}
-                        <div class="rounded-xl border border-[#E3E9E4] p-4">
+                        <div class="rounded-xl border border-[#DADCE0] p-4">
                             <p class="text-[10px] font-bold uppercase text-slate-400">
                                 Last Name
                             </p>
-                            <p class="mt-1 text-sm font-semibold text-[#172B3A]">
+                            <p class="mt-1 text-sm font-semibold text-[#202124]">
                                 {{ $selectedMember->lastname }}
                             </p>
                         </div>
 
                         {{-- MEMBERSHIP TYPE --}}
-                        <div class="rounded-xl border border-[#E3E9E4] p-4">
+                        <div class="rounded-xl border border-[#DADCE0] p-4">
                             <p class="text-[10px] font-bold uppercase text-slate-400">
                                 Membership Type
                             </p>
-                            <p class="mt-1 text-sm font-semibold text-[#172B3A]">
+                            <p class="mt-1 text-sm font-semibold text-[#202124]">
                                 {{ $selectedMember->member_type ?? '—' }}
                             </p>
                         </div>
 
                         {{-- MEMBERSHIP TYPE --}}
-                        <div class="rounded-xl border border-[#E3E9E4] p-4">
+                        <div class="rounded-xl border border-[#DADCE0] p-4">
                             <p class="text-[10px] font-bold uppercase text-slate-400">
                                 Complete Address
                             </p>
-                            <p class="mt-1 text-sm font-semibold text-[#172B3A]">
+                            <p class="mt-1 text-sm font-semibold text-[#202124]">
                                 {{ $selectedMember->complete_address?? '—' }}
                             </p>
                         </div>
@@ -931,7 +931,7 @@
                 {{-- JURIDICAL INFORMATION --}}
                 <section x-show="classification === 'juridical_public_building'"
                          x-cloak
-                         class="space-y-5 rounded-xl border border-[#DCE2DF] bg-[#F8FAF8] p-5">
+                         class="space-y-5 rounded-xl border border-[#DADCE0] bg-[#F8F9FA] p-5">
 
                     <div class="flex items-center gap-3">
                         <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E9EFF5] text-[#365D7A]">
@@ -941,10 +941,10 @@
                             </svg>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-[#172B3A]">
+                            <h4 class="text-sm font-bold text-[#202124]">
                                 Organization Information
                             </h4>
-                            <p class="mt-1 text-xs text-slate-500">
+                            <p class="mt-1 text-xs text-[#5F6368]">
                                 Provide the authorized representative details.
                             </p>
                         </div>
@@ -959,7 +959,7 @@
                             name="organization_name"
                             placeholder="Enter organization or building name"
                             required
-                            class="h-12 w-full rounded-xl border border-[#DCE2DF] bg-white px-4 text-sm outline-none focus:border-[#789A60] focus:ring-4 focus:ring-[#789A60]/10"
+                            class="h-12 w-full rounded-xl border border-[#DADCE0] bg-white px-4 text-sm outline-none focus:border-[#1A73E8] focus:ring-4 focus:ring-[#1A73E8]/10"
                         >
                     </div>
 
@@ -973,7 +973,7 @@
                                 name="representative_name"
                                 placeholder="Authorized representative"
                                 required
-                                class="h-12 w-full rounded-xl border border-[#DCE2DF] bg-white px-4 text-sm outline-none focus:border-[#789A60] focus:ring-4 focus:ring-[#789A60]/10"
+                                class="h-12 w-full rounded-xl border border-[#DADCE0] bg-white px-4 text-sm outline-none focus:border-[#1A73E8] focus:ring-4 focus:ring-[#1A73E8]/10"
                             >
                         </div>
 
@@ -986,7 +986,7 @@
                                 name="representative_position"
                                 placeholder="e.g. Manager, Director"
                                 required
-                                class="h-12 w-full rounded-xl border border-[#DCE2DF] bg-white px-4 text-sm outline-none focus:border-[#789A60] focus:ring-4 focus:ring-[#789A60]/10"
+                                class="h-12 w-full rounded-xl border border-[#DADCE0] bg-white px-4 text-sm outline-none focus:border-[#1A73E8] focus:ring-4 focus:ring-[#1A73E8]/10"
                             >
                         </div>
                     </div>
@@ -995,14 +995,14 @@
                 {{-- CONTACT INFORMATION --}}
                 <section>
                     <div class="mb-5 flex items-center gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF0E6] text-sm font-bold text-[#789A60]">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF0E6] text-sm font-bold text-[#1A73E8]">
                             03
                         </span>
                         <div>
-                            <h4 class="text-sm font-bold text-[#172B3A]">
+                            <h4 class="text-sm font-bold text-[#202124]">
                                 Contact Information
                             </h4>
-                            <p class="mt-1 text-xs text-slate-500">
+                            <p class="mt-1 text-xs text-[#5F6368]">
                                 How can we contact you regarding the assembly?
                             </p>
                         </div>
@@ -1033,7 +1033,7 @@
                             name="date_of_birth"
                             x-model="dateOfBirth"
                             required
-                            class="h-12 w-full min-w-0 rounded-xl border border-[#DCE2DF] bg-white px-4 text-sm outline-none focus:border-[#789A60] focus:ring-4 focus:ring-[#789A60]/10"
+                            class="h-12 w-full min-w-0 rounded-xl border border-[#DADCE0] bg-white px-4 text-sm outline-none focus:border-[#1A73E8] focus:ring-4 focus:ring-[#1A73E8]/10"
                         >
                     </div>
                     </div>
@@ -1041,14 +1041,14 @@
 
                     <section>
                     <div class="mb-5 flex items-center gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF0E6] text-sm font-bold text-[#789A60]">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF0E6] text-sm font-bold text-[#1A73E8]">
                             04
                         </span>
                         <div>
-                            <h4 class="text-sm font-bold text-[#172B3A]">
+                            <h4 class="text-sm font-bold text-[#202124]">
                                 Valid ID Upload
                             </h4>
-                            <p class="mt-1 text-xs text-slate-500">
+                            <p class="mt-1 text-xs text-[#5F6368]">
                                 Upload valid valid identification documents for verification. Accepted formats: JPG, PNG, PDF. Maximum file size: 15MB.
                             </p>
                         </div>
@@ -1072,7 +1072,7 @@
                             <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
                         @enderror
 
-                        <div wire:loading wire:target="validId" class="mt-2 text-xs text-[#789A60]">
+                        <div wire:loading wire:target="validId" class="mt-2 text-xs text-[#1A73E8]">
                             Uploading ID...
                         </div>
                     </div>
@@ -1081,12 +1081,12 @@
                 </section>
 
                {{-- CONSENT --}}
-                <div class="rounded-xl border border-[#E3E9E4] bg-[#F8FAF8] p-4">
+                <div class="rounded-xl border border-[#DADCE0] bg-[#F8F9FA] p-4">
                     <label class="flex cursor-pointer items-start gap-3">
                         <input
                             type="checkbox"
                             x-model="consentAccepted"
-                            class="mt-1 rounded border-slate-300 text-[#789A60] focus:ring-[#789A60]"
+                            class="mt-1 rounded border-slate-300 text-[#1A73E8] focus:ring-[#1A73E8]"
                         >
 
                         <span class="text-xs leading-6 text-slate-600">
@@ -1117,7 +1117,7 @@
                     <button
                         type="button"
                         @click="step = 2"
-                        class="flex h-12 items-center justify-center rounded-xl border border-[#DCE2DF] px-6 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+                        class="flex h-12 items-center justify-center rounded-xl border border-[#DADCE0] px-6 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
                     >
                         Back
                     </button>
@@ -1129,8 +1129,8 @@
                         wire:target="submitRegistration"
                         :disabled="!dateOfBirth || !consentAccepted"
                         :class="(!dateOfBirth || !consentAccepted)
-                            ? 'cursor-not-allowed bg-slate-300 text-slate-500 shadow-none'
-                            : 'cursor-pointer bg-[#172B3A] text-white hover:bg-[#243F52] shadow-md'"
+                            ? 'cursor-not-allowed bg-slate-300 text-[#5F6368] shadow-none'
+                            : 'cursor-pointer bg-[#1A73E8] text-white hover:bg-[#1557B0] shadow-md'"
                         class="inline-flex w-full items-center justify-center rounded-xl px-6 py-3 text-sm font-bold transition duration-200 disabled:cursor-not-allowed"
                     >
                         <span wire:loading.remove wire:target="submitRegistration">

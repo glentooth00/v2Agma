@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class AgmaRegistration extends Model
 {
@@ -26,4 +27,8 @@ class AgmaRegistration extends Model
         return $this->belongsTo(Member::class, 'membership_id', 'membership_id');
     }
 
+    public function attendance(): HasOne
+    {
+        return $this->hasOne(AgmaAttendance::class, 'agma_registration_id');
+    }
 }
