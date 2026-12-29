@@ -21,6 +21,8 @@ class AdminSeeder extends Seeder
                     env('AGMA_ADMIN_PASSWORD', 'ChangeMe123!')
                 ),
                 'status' => 'active',
+                'role' => 'admin',
+                'allowed_pages' => null,
             ]
         );
     }

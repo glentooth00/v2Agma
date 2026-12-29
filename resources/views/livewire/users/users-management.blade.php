@@ -78,6 +78,72 @@
 
     </div>
 
+    {{-- PENDING PASSWORD RESET REQUESTS --}}
+    @if ($resetRequests->isNotEmpty())
+        <section class="overflow-hidden rounded-2xl border border-[#F6E3A6] bg-white">
+            <div class="flex flex-col justify-between gap-2 border-b border-[#F6E3A6]/70 bg-[#FEF7E0]/60 px-6 py-4 sm:flex-row sm:items-center">
+                <div class="flex items-center gap-3">
+                    <div class="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#FEF7E0] text-[#B06000]">
+                        <x-lucide-key-round class="size-4" />
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-medium text-[#202124]">
+                            Password reset requests
+                        </h2>
+                        <p class="mt-0.5 text-xs text-[#5F6368]">
+                            Users who requested a password change from an administrator
+                        </p>
+                    </div>
+                </div>
+                <span class="w-fit rounded-full bg-[#B06000] px-2.5 py-0.5 text-xs font-medium text-white tabular-nums">
+                    {{ $resetRequests->count() }} pending
+                </span>
+            </div>
+
+            <div class="divide-y divide-[#E8EAED]">
+                @foreach ($resetRequests as $req)
+                    <div wire:key="reset-req-{{ $req->id }}" class="flex flex-col justify-between gap-3 px-6 py-4 sm:flex-row sm:items-center">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <p class="text-sm font-medium text-[#202124]">
+                                    {{ $req->user?->name ?? 'Unknown User' }}
+                                </p>
+                                <span class="text-xs text-[#5F6368]">{{ $req->email }}</span>
+                            </div>
+                            @if (filled($req->reason))
+                                <p class="mt-1 text-xs text-[#3C4043]">
+                                    “{{ $req->reason }}”
+                                </p>
+                            @endif
+                            <p class="mt-1 text-[11px] text-[#80868B]">
+                                Requested {{ $req->created_at?->diffForHumans() }} ({{ $req->created_at?->format('M d, Y h:i A') }})
+                            </p>
+                        </div>
+
+                        <div class="flex shrink-0 items-center gap-2">
+                            <button
+                                type="button"
+                                wire:click="openResetPasswordModal({{ $req->id }})"
+                                class="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#1A73E8] px-3.5 text-xs font-medium text-white transition hover:bg-[#1557B0]"
+                            >
+                                <x-lucide-key-round class="size-3.5" />
+                                Set password
+                            </button>
+
+                            <button
+                                type="button"
+                                wire:click="dismissResetRequest({{ $req->id }})"
+                                class="inline-flex h-8 items-center rounded-full border border-[#DADCE0] bg-white px-3.5 text-xs font-medium text-[#5F6368] transition hover:bg-[#F1F3F4] hover:text-[#202124]"
+                            >
+                                Dismiss
+                            </button>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     {{-- MAIN CONTENT --}}
     <div class="overflow-hidden rounded-2xl border border-[#DADCE0] bg-white">
 
@@ -122,6 +188,7 @@
                     <tr>
                         <th class="px-6 py-3">User</th>
                         <th class="px-6 py-3">Email address</th>
+                        <th class="px-6 py-3">Role &amp; access</th>
                         <th class="px-6 py-3">Status</th>
                         <th class="px-6 py-3">Created</th>
                         <th class="px-6 py-3 text-right">Actions</th>
@@ -164,6 +231,33 @@
 
                             <td class="px-6 py-3.5 text-[#5F6368]">
                                 {{ $user->email }}
+                            </td>
+
+                            <td class="px-6 py-3.5">
+                                @if ($user->isAdmin())
+                                    <div class="flex flex-col gap-0.5">
+                                        <span class="inline-flex w-fit items-center gap-1 rounded-full bg-[#E8F0FE] px-2.5 py-0.5 text-[11px] font-medium text-[#1967D2]">
+                                            <x-lucide-shield-check class="size-3" />
+                                            Admin
+                                        </span>
+                                        <span class="pl-1 text-[11px] text-[#5F6368]">All pages</span>
+                                    </div>
+                                @else
+                                    @php
+                                        $pageCount = count($user->allowed_pages ?? []);
+                                        $pageLabels = collect($user->allowed_pages ?? [])
+                                            ->map(fn (string $key): string => $availablePages[$key]['label'] ?? $key)
+                                            ->implode(', ');
+                                    @endphp
+                                    <div class="flex flex-col gap-0.5" title="{{ $pageLabels }}">
+                                        <span class="inline-flex w-fit items-center rounded-full bg-[#F1F3F4] px-2.5 py-0.5 text-[11px] font-medium text-[#3C4043]">
+                                            User
+                                        </span>
+                                        <span class="pl-1 text-[11px] text-[#5F6368]">
+                                            {{ $pageCount }} {{ Str::plural('page', $pageCount) }}
+                                        </span>
+                                    </div>
+                                @endif
                             </td>
 
                             <td class="px-6 py-3.5">
@@ -245,7 +339,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-6 py-14 text-center">
+                            <td colspan="6" class="px-6 py-14 text-center">
                                 <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-[#F1F3F4] text-[#5F6368]">
                                     <x-lucide-users class="size-5" />
                                 </div>
@@ -298,26 +392,84 @@
                         @enderror
                     </div>
 
-                    <div class="grid gap-1.5">
-                        <x-ui.label for="editStatus" class="text-xs font-medium text-[#5F6368]">Account status</x-ui.label>
-                        <select
-                            id="editStatus"
-                            wire:model="editStatus"
-                            @disabled($editingUserId === $currentUserId)
-                            class="h-10 w-full rounded-lg border border-[#DADCE0] bg-white px-3 text-sm text-[#202124] outline-none transition focus:border-[#1A73E8] focus:ring-2 focus:ring-[#1A73E8]/20 disabled:cursor-not-allowed disabled:bg-[#F8F9FA] disabled:text-[#80868B]"
-                        >
-                            <option value="active">Active</option>
-                            <option value="disabled">Disabled</option>
-                        </select>
-                        @if ($editingUserId === $currentUserId)
-                            <p class="text-xs text-[#5F6368]">
-                                You cannot disable your own currently signed-in account.
-                            </p>
-                        @endif
-                        @error('editStatus')
-                            <p class="text-xs text-[#D93025]">{{ $message }}</p>
-                        @enderror
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div class="grid gap-1.5">
+                            <x-ui.label for="editStatus" class="text-xs font-medium text-[#5F6368]">Account status</x-ui.label>
+                            <select
+                                id="editStatus"
+                                wire:model="editStatus"
+                                @disabled($editingUserId === $currentUserId)
+                                class="h-10 w-full rounded-lg border border-[#DADCE0] bg-white px-3 text-sm text-[#202124] outline-none transition focus:border-[#1A73E8] focus:ring-2 focus:ring-[#1A73E8]/20 disabled:cursor-not-allowed disabled:bg-[#F8F9FA] disabled:text-[#80868B]"
+                            >
+                                <option value="active">Active</option>
+                                <option value="disabled">Disabled</option>
+                            </select>
+                            @error('editStatus')
+                                <p class="text-xs text-[#D93025]">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div class="grid gap-1.5">
+                            <x-ui.label for="editRole" class="text-xs font-medium text-[#5F6368]">Role</x-ui.label>
+                            <select
+                                id="editRole"
+                                wire:model.live="editRole"
+                                @disabled($editingUserId === $currentUserId && $editRole === 'admin')
+                                class="h-10 w-full rounded-lg border border-[#DADCE0] bg-white px-3 text-sm text-[#202124] outline-none transition focus:border-[#1A73E8] focus:ring-2 focus:ring-[#1A73E8]/20 disabled:cursor-not-allowed disabled:bg-[#F8F9FA] disabled:text-[#80868B]"
+                            >
+                                <option value="user">User (custom access)</option>
+                                <option value="admin">Admin (all pages)</option>
+                            </select>
+                            @error('editRole')
+                                <p class="text-xs text-[#D93025]">{{ $message }}</p>
+                            @enderror
+                        </div>
                     </div>
+
+                    @if ($editingUserId === $currentUserId)
+                        <p class="text-xs text-[#5F6368]">
+                            You cannot disable your own account or remove your own admin role.
+                        </p>
+                    @endif
+
+                    {{-- EDIT PAGE ACCESS --}}
+                    @if ($editRole === 'admin')
+                        <div class="flex items-start gap-2 rounded-xl bg-[#E8F0FE]/70 p-3">
+                            <x-lucide-shield-check class="mt-0.5 size-4 shrink-0 text-[#1A73E8]" />
+                            <p class="text-xs leading-relaxed text-[#3C4043]">
+                                Administrators automatically have full access to all pages.
+                            </p>
+                        </div>
+                    @else
+                        <div class="space-y-2 rounded-xl border border-[#E8EAED] bg-[#F8F9FA] p-3.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-[#202124]">Page access</span>
+                                <div class="flex items-center gap-2 text-[11px] font-medium">
+                                    <button type="button" wire:click="selectAllPages('edit')" class="text-[#1A73E8] hover:underline">Select all</button>
+                                    <span class="text-[#DADCE0]">|</span>
+                                    <button type="button" wire:click="clearAllPages('edit')" class="text-[#5F6368] hover:text-[#202124]">Clear</button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                @foreach ($availablePages as $pageKey => $pageMeta)
+                                    <label class="flex cursor-pointer items-center gap-2 rounded-lg bg-white px-2.5 py-2 text-xs text-[#3C4043] ring-1 ring-[#E8EAED] transition hover:bg-[#E8F0FE]/40">
+                                        <input
+                                            type="checkbox"
+                                            value="{{ $pageKey }}"
+                                            wire:model="editAllowedPages"
+                                            class="size-3.5 rounded border-[#DADCE0] accent-[#1A73E8]"
+                                        >
+                                        <span class="truncate">{{ $pageMeta['label'] }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+
+                            @error('editAllowedPages')
+                                <p class="text-xs text-[#D93025]">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    @endif
 
                     <div class="grid gap-1.5">
                         <x-ui.label for="newPassword" class="text-xs font-medium text-[#5F6368]">New password</x-ui.label>
@@ -388,6 +540,75 @@
                 </x-ui.dialog-footer>
             </x-ui.dialog-content>
         </x-ui.dialog>
+        {{-- SHARED PASSWORD RESET REQUEST DIALOG --}}
+        <x-ui.dialog id="reset-request">
+            <x-ui.dialog-content class="rounded-3xl border-[#DADCE0] sm:max-w-[440px]">
+                <x-ui.dialog-header>
+                    <x-ui.dialog-title class="font-medium text-[#202124]">
+                        Set new password
+                    </x-ui.dialog-title>
+                    <x-ui.dialog-description class="text-[#5F6368]">
+                        Reset the password for <span class="font-medium text-[#202124]">{{ $resetRequestUserName }}</span> ({{ $resetRequestUserEmail }}).
+                    </x-ui.dialog-description>
+                </x-ui.dialog-header>
+
+                <form wire:submit="fulfillResetRequest" class="space-y-4">
+                    <div class="grid gap-1.5">
+                        <x-ui.label for="resetNewPassword" class="text-xs font-medium text-[#5F6368]">New password</x-ui.label>
+                        <x-ui.input
+                            id="resetNewPassword"
+                            type="password"
+                            wire:model="resetNewPassword"
+                            placeholder="Minimum 8 characters"
+                            autocomplete="new-password"
+                            class="rounded-lg border-[#DADCE0]"
+                        />
+                        @error('resetNewPassword')
+                            <p class="text-xs text-[#D93025]">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="grid gap-1.5">
+                        <x-ui.label for="resetNewPassword_confirmation" class="text-xs font-medium text-[#5F6368]">Confirm new password</x-ui.label>
+                        <x-ui.input
+                            id="resetNewPassword_confirmation"
+                            type="password"
+                            wire:model="resetNewPassword_confirmation"
+                            placeholder="Re-enter new password"
+                            autocomplete="new-password"
+                            class="rounded-lg border-[#DADCE0]"
+                        />
+                    </div>
+
+                    <div class="flex items-start gap-2 rounded-xl bg-[#E8F0FE]/70 p-3">
+                        <x-lucide-info class="mt-0.5 size-4 shrink-0 text-[#1A73E8]" />
+                        <p class="text-xs leading-relaxed text-[#3C4043]">
+                            Saving will sign the user out of any existing sessions and mark this request as completed.
+                        </p>
+                    </div>
+
+                    <x-ui.dialog-footer>
+                        <x-ui.dialog-close>
+                            <button
+                                type="button"
+                                class="inline-flex h-9 items-center justify-center rounded-full border border-[#DADCE0] bg-white px-4 text-xs font-medium text-[#3C4043] transition hover:bg-[#F1F3F4]"
+                            >
+                                Cancel
+                            </button>
+                        </x-ui.dialog-close>
+
+                        <button
+                            type="submit"
+                            class="inline-flex h-9 items-center justify-center rounded-full bg-[#1A73E8] px-5 text-xs font-medium text-white transition hover:bg-[#1557B0]"
+                        >
+                            <span wire:loading.remove wire:target="fulfillResetRequest">Save password</span>
+                            <span wire:loading wire:target="fulfillResetRequest">Saving...</span>
+                        </button>
+                    </x-ui.dialog-footer>
+                </form>
+            </x-ui.dialog-content>
+        </x-ui.dialog>
+
     </div>
 
     {{-- SECURITY NOTE --}}
@@ -445,7 +666,7 @@
                 </div>
 
                 <form wire:submit="saveUser">
-                    <div class="space-y-4 px-6 py-5">
+                    <div class="max-h-[70vh] space-y-4 overflow-y-auto px-6 py-5">
                         <div>
                             <label class="mb-1.5 block text-xs font-medium text-[#5F6368]">
                                 Full name <span class="text-[#D93025]">*</span>
@@ -477,21 +698,80 @@
                             @enderror
                         </div>
 
-                        <div>
-                            <label class="mb-1.5 block text-xs font-medium text-[#5F6368]">
-                                Account status <span class="text-[#D93025]">*</span>
-                            </label>
-                            <select
-                                wire:model="status"
-                                class="h-10 w-full rounded-lg border border-[#DADCE0] bg-white px-3.5 text-sm text-[#202124] outline-none transition focus:border-[#1A73E8] focus:ring-2 focus:ring-[#1A73E8]/20"
-                            >
-                                <option value="active">Active</option>
-                                <option value="disabled">Disabled</option>
-                            </select>
-                            @error('status')
-                                <p class="mt-1 text-xs text-[#D93025]">{{ $message }}</p>
-                            @enderror
+                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                            <div>
+                                <label class="mb-1.5 block text-xs font-medium text-[#5F6368]">
+                                    Account status <span class="text-[#D93025]">*</span>
+                                </label>
+                                <select
+                                    wire:model="status"
+                                    class="h-10 w-full rounded-lg border border-[#DADCE0] bg-white px-3 text-sm text-[#202124] outline-none transition focus:border-[#1A73E8] focus:ring-2 focus:ring-[#1A73E8]/20"
+                                >
+                                    <option value="active">Active</option>
+                                    <option value="disabled">Disabled</option>
+                                </select>
+                                @error('status')
+                                    <p class="mt-1 text-xs text-[#D93025]">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label class="mb-1.5 block text-xs font-medium text-[#5F6368]">
+                                    Role <span class="text-[#D93025]">*</span>
+                                </label>
+                                <select
+                                    wire:model.live="role"
+                                    class="h-10 w-full rounded-lg border border-[#DADCE0] bg-white px-3 text-sm text-[#202124] outline-none transition focus:border-[#1A73E8] focus:ring-2 focus:ring-[#1A73E8]/20"
+                                >
+                                    <option value="user">User (custom access)</option>
+                                    <option value="admin">Admin (all pages)</option>
+                                </select>
+                                @error('role')
+                                    <p class="mt-1 text-xs text-[#D93025]">{{ $message }}</p>
+                                @enderror
+                            </div>
                         </div>
+
+                        {{-- PAGE ACCESS ASSIGNMENT --}}
+                        @if ($role === 'admin')
+                            <div class="flex items-start gap-2 rounded-xl bg-[#E8F0FE]/70 p-3">
+                                <x-lucide-shield-check class="mt-0.5 size-4 shrink-0 text-[#1A73E8]" />
+                                <p class="text-xs leading-relaxed text-[#3C4043]">
+                                    Administrators automatically have full access to all pages.
+                                </p>
+                            </div>
+                        @else
+                            <div class="space-y-2 rounded-xl border border-[#E8EAED] bg-[#F8F9FA] p-3.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-medium text-[#202124]">
+                                        Assign page access <span class="text-[#D93025]">*</span>
+                                    </span>
+                                    <div class="flex items-center gap-2 text-[11px] font-medium">
+                                        <button type="button" wire:click="selectAllPages('create')" class="text-[#1A73E8] hover:underline">Select all</button>
+                                        <span class="text-[#DADCE0]">|</span>
+                                        <button type="button" wire:click="clearAllPages('create')" class="text-[#5F6368] hover:text-[#202124]">Clear</button>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2">
+                                    @foreach ($availablePages as $pageKey => $pageMeta)
+                                        <label class="flex cursor-pointer items-center gap-2 rounded-lg bg-white px-2.5 py-2 text-xs text-[#3C4043] ring-1 ring-[#E8EAED] transition hover:bg-[#E8F0FE]/40">
+                                            <input
+                                                type="checkbox"
+                                                value="{{ $pageKey }}"
+                                                wire:model="allowedPages"
+                                                class="size-3.5 rounded border-[#DADCE0] accent-[#1A73E8]"
+                                            >
+                                            <span class="truncate">{{ $pageMeta['label'] }}</span>
+                                        </label>
+                                    @endforeach
+                                </div>
+
+                                @error('allowedPages')
+                                    <p class="text-xs text-[#D93025]">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        @endif
 
                         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <div>

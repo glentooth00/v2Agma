@@ -62,112 +62,160 @@
             </x-ui.sidebar-header>
 
             {{-- SIDEBAR CONTENT --}}
+            @php
+                $navUser = auth()->user();
+                $canDashboard = $navUser?->hasPageAccess('dashboard') ?? false;
+                $canMembers = $navUser?->hasPageAccess('members') ?? false;
+                $canAgmEvents = $navUser?->hasPageAccess('agm_events') ?? false;
+                $canRegistrations = $navUser?->hasPageAccess('registrations') ?? false;
+                $canAttendance = $navUser?->hasPageAccess('attendance') ?? false;
+                $hasMainMenu = $canDashboard || $canMembers || $canAgmEvents || $canRegistrations || $canAttendance;
+
+                $canReports = $navUser?->hasPageAccess('reports') ?? false;
+                $canManageUsers = $navUser?->hasPageAccess('manage_users') ?? false;
+                $canScannerUsers = $navUser?->hasPageAccess('scanner_users') ?? false;
+                $canSystemSettings = $navUser?->hasPageAccess('system_settings') ?? false;
+                $hasManagementMenu = $canReports || $canManageUsers || $canScannerUsers || $canSystemSettings;
+            @endphp
+
             <x-ui.sidebar-content class="px-3 py-4">
 
-                <x-ui.sidebar-group>
-                    <x-ui.sidebar-group-label class="px-3 text-[11px] font-medium uppercase tracking-[0.06em] text-[#5F6368]">
-                        Main Menu
-                    </x-ui.sidebar-group-label>
+                @if ($hasMainMenu)
+                    <x-ui.sidebar-group>
+                        <x-ui.sidebar-group-label class="px-3 text-[11px] font-medium uppercase tracking-[0.06em] text-[#5F6368]">
+                            Main Menu
+                        </x-ui.sidebar-group-label>
 
-                    <x-ui.sidebar-group-content>
-                        <x-ui.sidebar-menu class="space-y-0.5">
+                        <x-ui.sidebar-group-content>
+                            <x-ui.sidebar-menu class="space-y-0.5">
 
-                            <x-ui.sidebar-menu-item>
-                                <x-ui.sidebar-menu-button
-                                    as="a"
-                                    href="{{ route('dashboard') }}"
-                                    :is-active="request()->routeIs('dashboard')"
-                                    tooltip="Dashboard">
-                                    <x-lucide-layout-dashboard class="h-4 w-4" />
-                                    <span>Dashboard</span>
-                                </x-ui.sidebar-menu-button>
-                            </x-ui.sidebar-menu-item>
+                                @if ($canDashboard)
+                                    <x-ui.sidebar-menu-item>
+                                        <x-ui.sidebar-menu-button
+                                            as="a"
+                                            href="{{ route('dashboard') }}"
+                                            :is-active="request()->routeIs('dashboard')"
+                                            tooltip="Dashboard">
+                                            <x-lucide-layout-dashboard class="h-4 w-4" />
+                                            <span>Dashboard</span>
+                                        </x-ui.sidebar-menu-button>
+                                    </x-ui.sidebar-menu-item>
+                                @endif
 
-                            <x-ui.sidebar-menu-item>
-                                <x-ui.sidebar-menu-button
-                                    as="a"
-                                    href="{{ route('members.index') }}"
-                                    :is-active="request()->routeIs('members.*')"
-                                    tooltip="Members">
-                                    <x-lucide-users class="h-4 w-4" />
-                                    <span>Members</span>
-                                </x-ui.sidebar-menu-button>
-                            </x-ui.sidebar-menu-item>
+                                @if ($canMembers)
+                                    <x-ui.sidebar-menu-item>
+                                        <x-ui.sidebar-menu-button
+                                            as="a"
+                                            href="{{ route('members.index') }}"
+                                            :is-active="request()->routeIs('members.*')"
+                                            tooltip="Members">
+                                            <x-lucide-users class="h-4 w-4" />
+                                            <span>Members</span>
+                                        </x-ui.sidebar-menu-button>
+                                    </x-ui.sidebar-menu-item>
+                                @endif
 
-                            <x-ui.sidebar-menu-item>
-                                <x-ui.sidebar-menu-button as="a" href="#" tooltip="AGM Events">
-                                    <x-lucide-calendar-days class="h-4 w-4" />
-                                    <span>AGM Events</span>
-                                </x-ui.sidebar-menu-button>
-                            </x-ui.sidebar-menu-item>
+                                @if ($canAgmEvents)
+                                    <x-ui.sidebar-menu-item>
+                                        <x-ui.sidebar-menu-button as="a" href="#" tooltip="AGM Events">
+                                            <x-lucide-calendar-days class="h-4 w-4" />
+                                            <span>AGM Events</span>
+                                        </x-ui.sidebar-menu-button>
+                                    </x-ui.sidebar-menu-item>
+                                @endif
 
-                            <x-ui.sidebar-menu-item>
-                                <x-ui.sidebar-menu-button as="a" href="#" tooltip="Registrations">
-                                    <x-lucide-clipboard class="h-4 w-4" />
-                                    <span>Registrations</span>
-                                </x-ui.sidebar-menu-button>
-                            </x-ui.sidebar-menu-item>
+                                @if ($canRegistrations)
+                                    <x-ui.sidebar-menu-item>
+                                        <x-ui.sidebar-menu-button
+                                            as="a"
+                                            href="{{ route('registrations.index') }}"
+                                            :is-active="request()->routeIs('registrations.*')"
+                                            tooltip="Registrations">
+                                            <x-lucide-clipboard class="h-4 w-4" />
+                                            <span>Registrations</span>
+                                        </x-ui.sidebar-menu-button>
+                                    </x-ui.sidebar-menu-item>
+                                @endif
 
-                            <x-ui.sidebar-menu-item>
-                                <x-ui.sidebar-menu-button as="a" href="#" tooltip="Attendance">
-                                    <x-lucide-user-check class="h-4 w-4" />
-                                    <span>Attendance</span>
-                                </x-ui.sidebar-menu-button>
-                            </x-ui.sidebar-menu-item>
+                                @if ($canAttendance)
+                                    <x-ui.sidebar-menu-item>
+                                        <x-ui.sidebar-menu-button as="a" href="#" tooltip="Attendance">
+                                            <x-lucide-user-check class="h-4 w-4" />
+                                            <span>Attendance</span>
+                                        </x-ui.sidebar-menu-button>
+                                    </x-ui.sidebar-menu-item>
+                                @endif
 
-                        </x-ui.sidebar-menu>
-                    </x-ui.sidebar-group-content>
-                </x-ui.sidebar-group>
+                            </x-ui.sidebar-menu>
+                        </x-ui.sidebar-group-content>
+                    </x-ui.sidebar-group>
+                @endif
 
-                <x-ui.sidebar-separator class="my-3 bg-[#E0E2E7]" />
+                @if ($hasMainMenu && $hasManagementMenu)
+                    <x-ui.sidebar-separator class="my-3 bg-[#E0E2E7]" />
+                @endif
 
-                <x-ui.sidebar-group>
-                    <x-ui.sidebar-group-label class="px-3 text-[11px] font-medium uppercase tracking-[0.06em] text-[#5F6368]">
-                        Management
-                    </x-ui.sidebar-group-label>
+                @if ($hasManagementMenu)
+                    <x-ui.sidebar-group>
+                        <x-ui.sidebar-group-label class="px-3 text-[11px] font-medium uppercase tracking-[0.06em] text-[#5F6368]">
+                            Management
+                        </x-ui.sidebar-group-label>
 
-                    <x-ui.sidebar-group-content>
-                        <x-ui.sidebar-menu class="space-y-0.5">
+                        <x-ui.sidebar-group-content>
+                            <x-ui.sidebar-menu class="space-y-0.5">
 
-                            <x-ui.sidebar-menu-item>
-                                <x-ui.sidebar-menu-button as="a" href="#" tooltip="Reports">
-                                    <x-lucide-chart-no-axes-combined class="h-4 w-4" />
-                                    <span>Reports</span>
-                                </x-ui.sidebar-menu-button>
-                            </x-ui.sidebar-menu-item>
+                                @if ($canReports)
+                                    <x-ui.sidebar-menu-item>
+                                        <x-ui.sidebar-menu-button as="a" href="#" tooltip="Reports">
+                                            <x-lucide-chart-no-axes-combined class="h-4 w-4" />
+                                            <span>Reports</span>
+                                        </x-ui.sidebar-menu-button>
+                                    </x-ui.sidebar-menu-item>
+                                @endif
 
-                            <x-ui.sidebar-menu-item>
-                                <x-ui.sidebar-menu-button
-                                    as="a"
-                                    href="{{ route('users.index') }}"
-                                    :is-active="request()->routeIs('users.index')"
-                                    tooltip="Manage Users">
-                                    <x-lucide-user-cog class="h-4 w-4" />
-                                    <span>Manage Users</span>
-                                </x-ui.sidebar-menu-button>
-                            </x-ui.sidebar-menu-item>
+                                @if ($canManageUsers)
+                                    <x-ui.sidebar-menu-item>
+                                        <x-ui.sidebar-menu-button
+                                            as="a"
+                                            href="{{ route('users.index') }}"
+                                            :is-active="request()->routeIs('users.index')"
+                                            tooltip="Manage Users">
+                                            <x-lucide-user-cog class="h-4 w-4" />
+                                            <span>Manage Users</span>
+                                        </x-ui.sidebar-menu-button>
+                                    </x-ui.sidebar-menu-item>
+                                @endif
 
-                            <x-ui.sidebar-menu-item>
-                                <x-ui.sidebar-menu-button
-                                    as="a"
-                                    href="{{ route('scanner-users.index') }}"
-                                    :is-active="request()->routeIs('scanner-users.index')"
-                                    tooltip="Scanner Users">
-                                    <x-lucide-scan-line class="h-4 w-4" />
-                                    <span>Scanner Users</span>
-                                </x-ui.sidebar-menu-button>
-                            </x-ui.sidebar-menu-item>
+                                @if ($canScannerUsers)
+                                    <x-ui.sidebar-menu-item>
+                                        <x-ui.sidebar-menu-button
+                                            as="a"
+                                            href="{{ route('scanner-users.index') }}"
+                                            :is-active="request()->routeIs('scanner-users.index')"
+                                            tooltip="Scanner Users">
+                                            <x-lucide-scan-line class="h-4 w-4" />
+                                            <span>Scanner Users</span>
+                                        </x-ui.sidebar-menu-button>
+                                    </x-ui.sidebar-menu-item>
+                                @endif
 
-                            <x-ui.sidebar-menu-item>
-                                <x-ui.sidebar-menu-button as="a" href="#" tooltip="System Settings">
-                                    <x-lucide-settings class="h-4 w-4" />
-                                    <span>System Settings</span>
-                                </x-ui.sidebar-menu-button>
-                            </x-ui.sidebar-menu-item>
+                                @if ($canSystemSettings)
+                                    <x-ui.sidebar-menu-item>
+                                        <x-ui.sidebar-menu-button
+                                            as="a"
+                                            href="{{ route('settings.index') }}"
+                                            :is-active="request()->routeIs('settings.*')"
+                                            tooltip="System Settings">
+                                            <x-lucide-settings class="h-4 w-4" />
+                                            <span>System Settings</span>
+                                        </x-ui.sidebar-menu-button>
+                                    </x-ui.sidebar-menu-item>
+                                @endif
 
-                        </x-ui.sidebar-menu>
-                    </x-ui.sidebar-group-content>
-                </x-ui.sidebar-group>
+                            </x-ui.sidebar-menu>
+                        </x-ui.sidebar-group-content>
+                    </x-ui.sidebar-group>
+                @endif
 
             </x-ui.sidebar-content>
 
