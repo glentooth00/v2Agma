@@ -26,7 +26,7 @@ class LoginController extends Controller
         ]);
 
         $user = User::withTrashed()
-            ->select(['id', 'email', 'password', 'status', 'deleted_at'])
+            ->select(['id', 'email', 'password', 'status', 'role', 'allowed_pages', 'deleted_at'])
             ->where('email', $credentials['email'])
             ->first();
 
@@ -56,10 +56,19 @@ class LoginController extends Controller
             ]);
         }
 
+        $fallbackRoute = $user->firstAccessibleRoute();
+
+        if ($fallbackRoute === null) {
+            return redirect()
+                ->route('login')
+                ->withInput($request->only('email'))
+                ->with('account_error', 'Your account does not have access to any pages yet. Please contact your administrator.');
+        }
+
         Auth::login($user, $request->boolean('remember'));
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard'));
+        return redirect()->route($fallbackRoute);
     }
 
     public function destroy(Request $request): RedirectResponse

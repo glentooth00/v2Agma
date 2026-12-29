@@ -30,6 +30,8 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'status' => 'active',
+            'role' => 'user',
+            'allowed_pages' => ['dashboard'],
             'remember_token' => Str::random(10),
         ];
     }
@@ -51,6 +53,17 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes): array => [
             'status' => 'disabled',
+        ]);
+    }
+
+    /**
+     * Indicate that the model is an administrator with full access.
+     */
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'role' => 'admin',
+            'allowed_pages' => null,
         ]);
     }
 }

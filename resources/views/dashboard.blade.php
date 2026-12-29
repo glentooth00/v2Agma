@@ -104,12 +104,12 @@
                 </div>
 
                 @php
-                    $registrations = $totalRegistrations ?? 0;
+                    $membersCount = $totalMembers ?? 0;
                     $present = $totalPresent ?? 0;
-                    $attendanceRate = $registrations > 0
-                        ? min(100, round(($present / $registrations) * 100))
+                    $attendanceRate = $membersCount > 0
+                        ? min(100, round(($present / $membersCount) * 100, 2))
                         : 0;
-                    $notPresent = max(0, $registrations - $present);
+                    $notPresent = max(0, $membersCount - $present);
                 @endphp
 
                 {{-- ATTENDANCE RATE --}}
@@ -120,12 +120,12 @@
                                 Attendance rate
                             </p>
                             <h2 class="mt-1 text-4xl font-medium tracking-tight text-[#202124] tabular-nums">
-                                {{ $attendanceRate }}<span class="text-xl text-[#5F6368]">%</span>
+                                {{ number_format($attendanceRate, 2) }}<span class="text-xl text-[#5F6368]">%</span>
                             </h2>
                         </div>
 
                         <p class="text-xs text-[#5F6368]">
-                            {{ number_format($present) }} of {{ number_format($registrations) }} registered
+                            {{ number_format($present) }} of {{ number_format($membersCount) }} total members
                         </p>
                     </div>
 
@@ -162,10 +162,10 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="h-2.5 w-2.5 rounded-full bg-[#1A73E8]"></span>
-                            <p class="text-xs font-medium text-[#5F6368]">Total registered</p>
+                            <p class="text-xs font-medium text-[#5F6368]">Total members</p>
                         </div>
                         <p class="mt-2 text-2xl font-medium text-[#202124] tabular-nums">
-                            {{ number_format($registrations) }}
+                            {{ number_format($membersCount) }}
                         </p>
                     </div>
                 </div>
@@ -184,42 +184,60 @@
                 </div>
 
                 <div class="mt-5 space-y-2">
+                    @php
+                        $dashUser = auth()->user();
+                        $dashCanMembers = $dashUser?->hasPageAccess('members') ?? false;
+                        $dashCanUsers = $dashUser?->hasPageAccess('manage_users') ?? false;
+                        $dashCanScanner = $dashUser?->hasPageAccess('scanner_users') ?? false;
+                    @endphp
 
-                    <a href="{{ route('members.index') }}"
-                        class="group flex items-center gap-3 rounded-xl border border-[#E8EAED] p-3 transition hover:bg-[#F8F9FA]">
-                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8F0FE] text-[#1A73E8]">
-                            <x-lucide-users class="h-5 w-5" />
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <p class="text-sm font-medium text-[#202124]">Manage members</p>
-                            <p class="text-xs text-[#5F6368]">Browse member-consumer records</p>
-                        </div>
-                        <x-lucide-chevron-right class="h-4 w-4 text-[#5F6368] transition group-hover:translate-x-0.5" />
-                    </a>
+                    @if ($dashCanMembers)
+                        <a href="{{ route('members.index') }}"
+                            class="group flex items-center gap-3 rounded-xl border border-[#E8EAED] p-3 transition hover:bg-[#F8F9FA]">
+                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8F0FE] text-[#1A73E8]">
+                                <x-lucide-users class="h-5 w-5" />
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-sm font-medium text-[#202124]">Manage members</p>
+                                <p class="text-xs text-[#5F6368]">Browse member-consumer records</p>
+                            </div>
+                            <x-lucide-chevron-right class="h-4 w-4 text-[#5F6368] transition group-hover:translate-x-0.5" />
+                        </a>
+                    @endif
 
-                    <a href="{{ route('users.index') }}"
-                        class="group flex items-center gap-3 rounded-xl border border-[#E8EAED] p-3 transition hover:bg-[#F8F9FA]">
-                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E6F4EA] text-[#1E8E3E]">
-                            <x-lucide-user-cog class="h-5 w-5" />
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <p class="text-sm font-medium text-[#202124]">Manage users</p>
-                            <p class="text-xs text-[#5F6368]">Control admin sign-in access</p>
-                        </div>
-                        <x-lucide-chevron-right class="h-4 w-4 text-[#5F6368] transition group-hover:translate-x-0.5" />
-                    </a>
+                    @if ($dashCanUsers)
+                        <a href="{{ route('users.index') }}"
+                            class="group flex items-center gap-3 rounded-xl border border-[#E8EAED] p-3 transition hover:bg-[#F8F9FA]">
+                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E6F4EA] text-[#1E8E3E]">
+                                <x-lucide-user-cog class="h-5 w-5" />
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-sm font-medium text-[#202124]">Manage users</p>
+                                <p class="text-xs text-[#5F6368]">Control admin sign-in access</p>
+                            </div>
+                            <x-lucide-chevron-right class="h-4 w-4 text-[#5F6368] transition group-hover:translate-x-0.5" />
+                        </a>
+                    @endif
 
-                    <a href="{{ route('scanner-users.index') }}"
-                        class="group flex items-center gap-3 rounded-xl border border-[#E8EAED] p-3 transition hover:bg-[#F8F9FA]">
-                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FEF7E0] text-[#B06000]">
-                            <x-lucide-scan-line class="h-5 w-5" />
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <p class="text-sm font-medium text-[#202124]">Scanner accounts</p>
-                            <p class="text-xs text-[#5F6368]">Assign check-in stations</p>
-                        </div>
-                        <x-lucide-chevron-right class="h-4 w-4 text-[#5F6368] transition group-hover:translate-x-0.5" />
-                    </a>
+                    @if ($dashCanScanner)
+                        <a href="{{ route('scanner-users.index') }}"
+                            class="group flex items-center gap-3 rounded-xl border border-[#E8EAED] p-3 transition hover:bg-[#F8F9FA]">
+                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FEF7E0] text-[#B06000]">
+                                <x-lucide-scan-line class="h-5 w-5" />
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-sm font-medium text-[#202124]">Scanner accounts</p>
+                                <p class="text-xs text-[#5F6368]">Assign check-in stations</p>
+                            </div>
+                            <x-lucide-chevron-right class="h-4 w-4 text-[#5F6368] transition group-hover:translate-x-0.5" />
+                        </a>
+                    @endif
+
+                    @if (! $dashCanMembers && ! $dashCanUsers && ! $dashCanScanner)
+                        <p class="py-4 text-center text-xs text-[#5F6368]">
+                            No quick actions available for your role.
+                        </p>
+                    @endif
 
                 </div>
             </div>
@@ -239,9 +257,11 @@
                     </p>
                 </div>
 
-                <a href="#" class="text-xs font-medium text-[#1A73E8] hover:underline">
-                    View all
-                </a>
+                @if (auth()->user()?->hasPageAccess('registrations'))
+                    <a href="{{ route('registrations.index') }}" class="text-xs font-medium text-[#1A73E8] hover:underline">
+                        View all
+                    </a>
+                @endif
             </div>
 
             <div class="overflow-x-auto">
