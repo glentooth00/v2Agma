@@ -196,4 +196,6 @@
 
 </div>
 
+<x-ai-support-widget />
+
 </x-layout.login>
