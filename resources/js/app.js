@@ -28,7 +28,7 @@ window.downloadAgmaCard = async function () {
         // Capture the complete card.
         const dataUrl = await toPng(card, {
             pixelRatio: 3,
-            backgroundColor: "#172B3A",
+            backgroundColor: "#1A73E8",
             cacheBust: true,
             width,
             height,
@@ -43,7 +43,7 @@ window.downloadAgmaCard = async function () {
                 maxWidth: "none",
                 maxHeight: "none",
                 overflow: "visible",
-                backgroundColor: "#172B3A"
+                backgroundColor: "#1A73E8"
             }
         });
 

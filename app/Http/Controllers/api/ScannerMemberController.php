@@ -14,14 +14,25 @@ class ScannerMemberController extends Controller
      */
     public function show(string $membershipId): JsonResponse
     {
-        // Find the AGMA registration using the QR membership ID.
-        $registration = AgmaRegistration::with('member')
+        // Find the AGMA registration using the QR membership ID (explicit columns only).
+        $registration = AgmaRegistration::query()
+            ->select([
+                'id',
+                'membership_id',
+                'account_number',
+                'street',
+                'brgy',
+                'district',
+                'municipality',
+                'valid_id_path',
+            ])
+            ->with('member:membership_id,firstname,middlename,lastname,suffixname')
             ->where('membership_id', $membershipId)
             ->latest('id')
             ->first();
 
         // Registration not found.
-        if (!$registration) {
+        if (! $registration) {
             return response()->json([
                 'success' => false,
                 'message' => 'No AGMA registration found for this membership ID.',
@@ -31,7 +42,7 @@ class ScannerMemberController extends Controller
         // Retrieve the corresponding member record.
         $member = $registration->member;
 
-        if (!$member) {
+        if (! $member) {
             return response()->json([
                 'success' => false,
                 'message' => 'Member information could not be found.',
@@ -60,7 +71,7 @@ class ScannerMemberController extends Controller
 
         // Generate the public URL for the submitted valid ID.
         $validIdUrl = $registration->valid_id_path
-            ? asset('storage/' . $registration->valid_id_path)
+            ? asset('storage/'.$registration->valid_id_path)
             : null;
 
         return response()->json([
@@ -75,7 +86,7 @@ class ScannerMemberController extends Controller
                 'complete_address' => $completeAddress,
 
                 'valid_id' => [
-                    'available' => !empty($registration->valid_id_path),
+                    'available' => ! empty($registration->valid_id_path),
                     'path' => $registration->valid_id_path,
                     'url' => $validIdUrl,
                 ],
